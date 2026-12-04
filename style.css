@@ -2326,13 +2326,13 @@ footer::before {
 
 @media (max-width: 480px) {
   .bottom-nav {
-    height: 63px; /* Increased from 60px */
+    height: 61px; /* Increased from 60px */
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
   
   .bottom-nav-item {
-    font-size: 1.5rem; /* INCREASED from 1.3rem to 1.75rem for small screens */
+    font-size: 1.4rem; /* INCREASED from 1.3rem to 1.75rem for small screens */
   }
   
   footer {
