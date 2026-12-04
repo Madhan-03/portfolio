@@ -9,10 +9,12 @@ html, body {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scroll-padding-top: 80px;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
   width: 100%;
   max-width: 100vw;
   position: relative;
+  margin: 0;
+  padding: 0;
 }
 
 /* ========== DARK THEME VARIABLES ========== */
@@ -165,8 +167,8 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw; /* Strictly viewport width */
+  height: 100vh;
   pointer-events: none;
   z-index: 0;
   opacity: 1;
@@ -217,7 +219,7 @@ footer {
   margin: 0 auto;
   padding: 0 24px;
   position: relative;
-  z-index: 2;
+  box-sizing: border-box; /* Crucial for mobile padding */
 }
 
 header {
@@ -229,7 +231,7 @@ header {
   z-index: 100;
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 0 30px rgba(124, 58, 237, 0.1);
-  width: 100%;
+  width: 100%; /* Ensure it spans full width */
 }
 
 .nav-bar {
@@ -237,7 +239,6 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 0.8rem 0;
-  flex-wrap: wrap;
   position: relative;
   width: 100%;
 }
@@ -376,13 +377,9 @@ section.visible {
   width: 100%;
 }
 
-.home-content {
+home-content {
   flex: 1 1 300px;
-  min-width: 0;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  min-width: 0; /* Allows text to shrink instead of pushing the screen wide */
   max-width: 100%;
 }
 
@@ -712,11 +709,7 @@ section.visible {
 
 .about-text {
   flex: 1 1 300px;
-  min-width: 0;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  min-width: 0; /* Allows text to shrink instead of pushing the screen wide */
   max-width: 100%;
 }
 
@@ -1872,122 +1865,124 @@ footer::before {
   .skills-wrapper { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* MOBILE VIEW */
+
+  
+  /* MOBILE VIEW */
 @media (max-width: 768px) {
-  html {
+  html, body {
     scroll-padding-top: 70px;
+    overflow-x: hidden !important;
+    width: 100%;
+    max-width: 100vw;
   }
-  
+
   .container {
-    max-width: 100%;
-    padding: 0 16px;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 16px !important;
+    box-sizing: border-box;
   }
-  
+
   section {
     padding: 50px 0;
-  }
-  
-  /* ⭐ Fix header box issue */
-  .nav-brand {
-    margin: 0 auto;
-  }
-  
-  .logo-text {
-    font-size: 1.5rem;
-  }
-  
-  .nav-logo {
-    width: 35px;
-    height: 35px;
+    width: 100%;
+    overflow-x: hidden;
   }
 
   .section-title {
     font-size: 2rem;
     word-break: break-word;
   }
-  
+
   .nav-links {
     display: none !important;
   }
 
-  /* ⭐ Fix Home Layout */
+  .nav-brand {
+    margin: 0 auto;
+  }
+
+  /* Fix Home Layout */
   .home-grid {
     flex-direction: column-reverse !important;
     text-align: center !important;
     gap: 2rem !important;
-    padding: 0 10px;
+    width: 100%;
   }
-  
+
   .home-content {
     text-align: center !important;
     align-items: center !important;
-    min-width: 0;
-    width: 100%;
+    width: 100% !important;
+    min-width: 0 !important;
     padding: 0;
   }
-  
+
   .home-content h1 {
     font-size: 2.2rem !important;
     line-height: 1.2;
     word-break: break-word;
+    max-width: 100%;
   }
-  
+
   .typing-wrapper {
     font-size: 1.4rem !important;
     min-height: 2.8rem;
     word-break: break-word;
   }
-  
+
   .home-content p {
     font-size: 1.05rem !important;
     padding: 0 10px !important;
     max-width: 100%;
   }
-  
+
   .btn-group {
     justify-content: center !important;
     width: 100%;
   }
-  
+
   .btn {
     padding: 10px 22px;
     font-size: 0.9rem;
   }
-  
+
   .profile-img-wrapper {
-    width: 250px !important;
-    height: 250px !important;
+    width: 100% !important;
+    max-width: 250px !important;
     margin: 0 auto;
+    position: relative;
   }
-  
+
   .profile-img {
     width: 210px !important;
     height: 210px !important;
+    margin: 0 auto;
   }
-  
+
   .tech-badge {
     width: 38px !important;
     height: 38px !important;
     font-size: 1.1rem !important;
   }
-  
+
   .tech-badge i {
     font-size: 1rem !important;
   }
-  
+
   .badge-middle-right {
     right: -12px !important;
   }
 
-  /* ⭐ Fix About Layout */
+  /* Fix About Layout */
   .about-grid {
     flex-direction: column !important;
     text-align: center !important;
     gap: 1.5rem !important;
     align-items: center !important;
-    padding: 0 10px;
+    width: 100%;
   }
-  
+
   .about-img {
     width: 100%;
     display: flex;
@@ -1999,201 +1994,211 @@ footer::before {
     height: 180px !important;
     margin: 0 auto;
   }
-  
+
   .about-text {
     text-align: center !important;
     align-items: center !important;
-    min-width: 0;
-    width: 100%;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0;
   }
-  
+
   .about-text p {
     text-align: center !important;
     font-size: 0.95rem !important;
     line-height: 1.6;
-    padding: 0 15px;
+    padding: 0 10px;
   }
-  
+
   .about-stats {
     justify-content: center !important;
+    width: 100%;
   }
-  
+
   .about-text .btn-group {
     justify-content: center !important;
   }
 
+  /* Projects */
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+    width: 100%;
   }
-  
+
   .project-img-wrapper {
     height: 180px;
   }
-  
+
   .project-body {
     padding: 18px 20px 20px;
   }
-  
+
   .project-body h3 {
     font-size: 1.1rem;
   }
-  
+
   .project-body p {
     font-size: 0.85rem;
   }
 
+  /* Resume */
   .resume-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    width: 100%;
   }
-  
+
   .resume-card {
     padding: 1.5rem 1.2rem;
   }
-  
+
   .resume-card-title {
     font-size: 1.1rem;
   }
-  
+
   .timeline-wrapper {
     padding-left: 22px;
   }
-  
+
   .timeline-wrapper::before {
     left: 4px;
   }
-  
+
   .timeline-progress-line {
     left: 4px;
   }
-  
+
   .timeline-item::before {
     left: -18px;
     width: 12px;
     height: 12px;
   }
-  
+
   .timeline-item {
     padding-left: 6px;
     margin-bottom: 24px;
   }
-  
+
   .timeline-content h4 {
     font-size: 0.95rem;
   }
-  
+
   .timeline-content .company {
     font-size: 0.8rem;
   }
-  
+
   .timeline-desc li {
     font-size: 0.8rem;
   }
-  
+
   .timeline-year {
     font-size: 0.7rem;
     padding: 1px 12px;
   }
 
+  /* Credentials */
   .credentials-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+    width: 100%;
   }
-  
+
   .cred-title {
     font-size: 1.8rem;
   }
-  
+
   .card-cert {
     padding: 1rem 1.2rem;
   }
-  
+
   .card-cert .cert-icon {
     width: 34px;
     height: 34px;
     font-size: 1rem;
   }
-  
+
   .card-cert h4 {
     font-size: 0.9rem;
   }
-  
+
   .card-cert .year {
     font-size: 0.8rem;
     padding: 1px 10px;
   }
-  
+
   .achieve-item {
     padding: 0.8rem 1rem;
   }
-  
+
   .achieve-item .num {
     font-size: 0.75rem;
     min-width: 28px;
     max-width: 28px;
     height: 24px;
   }
-  
+
   .achieve-item .desc {
     font-size: 0.85rem;
   }
 
+  /* Contact */
   .contact-flex {
     grid-template-columns: 1fr;
     gap: 24px;
+    width: 100%;
   }
-  
+
   .contact-info {
     min-height: auto;
     padding: 24px 20px;
   }
-  
+
   .contact-form {
     min-height: auto;
     padding: 24px 20px;
   }
-  
+
   .info-item {
     font-size: 14px;
     word-break: break-word;
   }
-  
+
   .info-item i {
     width: 34px;
     height: 34px;
     font-size: 14px;
   }
-  
+
   .social-icon {
     width: 40px;
     height: 40px;
     font-size: 16px;
   }
-  
+
   .input-group input,
   .input-group textarea {
     font-size: 14px;
     padding: 12px 16px;
   }
-  
+
   .contact-form button {
     font-size: 14px;
     padding: 12px 20px;
   }
-  
+
   footer {
     padding: 1.5rem 0;
   }
-  
+
   footer p {
     font-size: 0.85rem;
     word-break: break-word;
   }
 
-  /* ⭐ Fix Bottom Nav Overlap */
+  /* Add safe padding at the bottom so the nav bar doesn't hide content */
   #home, #about, #skills, #projects, #resume, #credentials, #contact {
-    padding-bottom: 90px !important; 
+    padding-bottom: 100px !important; 
   }
 }
 
