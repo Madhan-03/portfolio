@@ -2280,7 +2280,7 @@ footer::before {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 75px; /* Increased from 70px to fit larger icons */
+    height: 73px; /* Increased from 70px to fit larger icons */
     background: rgba(10, 6, 23, 0.95);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -2298,14 +2298,14 @@ footer::before {
   .bottom-nav-item {
     text-decoration: none;
     color: #94a3b8;
-    font-size: 2rem; /* INCREASED from 1.5rem to 2rem */
+    font-size: 1.8rem; /* INCREASED from 1.5rem to 2rem */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     transition: color 0.4s ease, transform 0.3s ease, text-shadow 0.4s ease;
     -webkit-tap-highlight-color: transparent;
-    width: 45px; /* Ensures equal spacing for larger icons */
+    width: 43px; /* Ensures equal spacing for larger icons */
     text-align: center;
   }
   
@@ -2326,7 +2326,7 @@ footer::before {
 
 @media (max-width: 480px) {
   .bottom-nav {
-    height: 65px; /* Increased from 60px */
+    height: 63px; /* Increased from 60px */
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
