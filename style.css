@@ -2267,7 +2267,8 @@ footer::before {
   }
 }
 
-/* ========== FIXED STATIC BOTTOM NAVIGATION ========== */
+
+  /* ========== FIXED STATIC BOTTOM NAVIGATION ========== */
 .bottom-nav {
   display: none;
 }
@@ -2279,7 +2280,7 @@ footer::before {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 70px;
+    height: 75px; /* Increased from 70px to fit larger icons */
     background: rgba(10, 6, 23, 0.95);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -2290,25 +2291,28 @@ footer::before {
     border-top-left-radius: 30px;
     border-top-right-radius: 30px;
     box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
-    padding-bottom: 10px;
+    padding-top: 5px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
   }
   
   .bottom-nav-item {
     text-decoration: none;
     color: #94a3b8;
-    font-size: 1.5rem;
+    font-size: 2rem; /* INCREASED from 1.5rem to 2rem */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     transition: color 0.4s ease, transform 0.3s ease, text-shadow 0.4s ease;
     -webkit-tap-highlight-color: transparent;
+    width: 45px; /* Ensures equal spacing for larger icons */
+    text-align: center;
   }
   
   .bottom-nav-item.active {
     color: #00e5ff;
     text-shadow: 0 0 15px rgba(0, 229, 255, 0.7), 0 0 30px rgba(0, 229, 255, 0.4);
-    transform: scale(1.15);
+    transform: scale(1.15); /* Makes the active icon pop out a bit more */
   }
   
   .bottom-nav-item:active {
@@ -2316,22 +2320,22 @@ footer::before {
   }
   
   footer {
-    margin-bottom: 80px !important;
+    margin-bottom: 85px !important; /* Increased to match new nav bar height */
   }
 }
 
 @media (max-width: 480px) {
   .bottom-nav {
-    height: 60px;
+    height: 65px; /* Increased from 60px */
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
   
   .bottom-nav-item {
-    font-size: 1.3rem;
+    font-size: 1.75rem; /* INCREASED from 1.3rem to 1.75rem for small screens */
   }
   
   footer {
-    margin-bottom: 70px !important;
+    margin-bottom: 75px !important;
   }
 }
