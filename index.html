@@ -2,12 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- OPTIMIZED VIEWPORT FOR MOBILE -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
     />
-
     <title>Madhan Kumar | Portfolio</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
@@ -22,8 +20,7 @@
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
     <link rel="icon" href="./icons/Logo.png" />
-    <!-- CRITICAL: ?v=2.0 forces the browser to load the new CSS, not the cached one -->
-    <link rel="stylesheet" href="./style.css?v=2.0" />
+    <link rel="stylesheet" href="./style.css?v=3.0" />
   </head>
   <body>
     <div id="loader">
@@ -183,6 +180,7 @@
         <div class="container">
           <h2 class="section-title">Tech Stack & Skills</h2>
           <div class="skills-wrapper">
+            <!-- Backend -->
             <div class="skill-category">
               <h3>
                 <i class="fas fa-code" style="color: #06b6d4"></i> Backend
@@ -197,6 +195,8 @@
                 >
               </div>
             </div>
+
+            <!-- Frontend -->
             <div class="skill-category">
               <h3>
                 <i class="fas fa-globe" style="color: #06b6d4"></i> Frontend
@@ -216,6 +216,8 @@
                 >
               </div>
             </div>
+
+            <!-- Databases -->
             <div class="skill-category">
               <h3>
                 <i class="fas fa-database" style="color: #06b6d4"></i> Databases
@@ -229,11 +231,17 @@
                   ><i class="fas fa-leaf" style="color: #47a248"></i>
                   MongoDB</span
                 >
+                <span class="skill-tag special-shimmer"
+                  ><i class="fas fa-server" style="color: #cc2927"></i> MS
+                  SQL</span
+                >
               </div>
             </div>
+
+            <!-- Tools & Platforms -->
             <div class="skill-category">
               <h3>
-                <i class="fas fa-tools" style="color: #06b6d4"></i> Tools &
+                <i class="fas fa-tools" style="color: #06b6d4"></i> Tools &amp;
                 Platforms
               </h3>
               <div class="skill-items">
@@ -274,178 +282,320 @@
         <div class="container">
           <h2 class="section-title">Featured Projects</h2>
           <div class="projects-grid">
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/IT Asset Management.png"
-                  alt="IT Asset Management"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>IT Asset Management System</h3>
-                <p>
-                  • Developed a Full-Stack IT Asset Management System for secure
-                  asset tracking, employee allocations, maintenance management,
-                  and reporting.
-                </p>
-                <a
-                  href="https://it-asset-management-811z.onrender.com"
-                  class="project-btn"
-                  >🚀 Launch App <i class="fas fa-arrow-right"></i
-                ></a>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Madhan Portfolio.png"
-                  alt="Portfolio Website"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Portfolio Website</h3>
-                <p>
-                  • A personal portfolio website showcasing my projects and
-                  technical skills with a modern responsive design.
-                </p>
-                <a
-                  href="https://madhan-03.github.io/portfolio/"
-                  class="project-btn"
-                  >🌐 Visit Site <i class="fas fa-arrow-right"></i
-                ></a>
+            <!-- Card 1 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/IT Asset Management.png"
+                      alt="IT Asset Management"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>IT Asset Management System</h3>
+                    <a
+                      href="https://it-asset-management-811z.onrender.com"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >🚀 Launch App <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>IT Asset Management System</h3>
+                  <p>
+                     • Developed a Full-Stack IT Asset Management System for secure
+                    asset tracking, employee allocations, maintenance
+                    management, and reporting.
+                  </p>
+                  <a
+                    href="https://it-asset-management-811z.onrender.com"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >🚀 Launch App <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Task Manager.png"
-                  alt="Task Management System"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Task Management System</h3>
-                <p>
-                  • A Responsive Task Management System that enables users to
-                  create, organize, update and track daily tasks efficiently.
-                  Built with PWA support for
-                  seamless, app-like experience across devices.
-                </p>
-                <a
-                  href="https://madhan-03.github.io/task-manager/"
-                  class="project-btn"
-                >
-                  📒 Create Task <i class="fas fa-arrow-right"></i
-                ></a>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Skyline Weather.png"
-                  alt="Skyline Weather"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Skyline Weather</h3>
-                <p>
-                  • A real-time weather web app delivering live forecasts,
-                  temperature, and conditions with a clean, responsive
-                  interface.
-                </p>
-                <a
-                  href="https://madhan-03.github.io/skyline-weather/"
-                  class="project-btn"
-                  >🌤️ Check Weather <i class="fas fa-arrow-right"></i
-                ></a>
+
+            <!-- Card 2 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Madhan Portfolio.png"
+                      alt="Portfolio Website"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Portfolio Website</h3>
+                    <a
+                      href="https://madhan-03.github.io/portfolio/"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >🌐 Visit Site <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Portfolio Website</h3>
+                  <p>
+                     • A personal portfolio website showcasing my projects and
+                    technical skills with a modern responsive design.
+                  </p>
+                  <a
+                    href="https://madhan-03.github.io/portfolio/"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >🌐 Visit Site <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Retail FreshMart.png"
-                  alt="Retail FreshMart"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Retail FreshMart</h3>
-                <p>
-                  • Web-based retail management system for sales tracking,
-                  inventory monitoring, and performance analytics.
-                </p>
-                <a
-                  href="https://madhan-03.github.io/retail-freshmart/"
-                  class="project-btn"
-                  >🛒 Try Demo <i class="fas fa-arrow-right"></i
-                ></a>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Digital Card.png"
-                  alt="Digital Card"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Digital Card</h3>
-                <p>
-                  • A modern digital visiting card with a sleek responsive
-                  design, built to share contact details and profile information
-                  instantly.
-                </p>
-                <a
-                  href="https://madhan-03.github.io/digital-card/"
-                  class="project-btn"
-                  >💳 View Card <i class="fas fa-arrow-right"></i
-                ></a>
+
+            <!-- Card 3 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Task Manager.png"
+                      alt="Task Management System"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Task Management System</h3>
+                    <a
+                      href="https://madhan-03.github.io/task-manager/"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >📒 Create Task <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Task Management System</h3>
+                  <p>
+                     • A Responsive Task Management System that enables users to
+                    create, organize, update and track daily tasks efficiently.
+                    Built with PWA support for seamless, app-like experience
+                    across devices.
+                  </p>
+                  <a
+                    href="https://madhan-03.github.io/task-manager/"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >📒 Create Task <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Mirchi Blogs.png"
-                  alt="Blog Site"
-                  class="project-img"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Blog Site with Comment Section</h3>
-                <p>
-                  • Blogging platform allowing users to create, publish, and
-                  manage posts with interactive comment section.
-                </p>
-                <a
-                  href="https://madhan-03.github.io/blog-site/"
-                  class="project-btn"
-                  >📝 Read Blog <i class="fas fa-arrow-right"></i
-                ></a>
+
+            <!-- Card 4 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Skyline Weather.png"
+                      alt="Skyline Weather"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Skyline Weather</h3>
+                    <a
+                      href="https://madhan-03.github.io/skyline-weather/"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >🌤️ Check Weather <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Skyline Weather</h3>
+                  <p>
+                     • A real-time weather web app delivering live forecasts,
+                    temperature, and conditions with a clean, responsive
+                    interface.
+                  </p>
+                  <a
+                    href="https://madhan-03.github.io/skyline-weather/"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >🌤️ Check Weather <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
               </div>
             </div>
-            <div class="project-card">
-              <div class="project-img-wrapper">
-                <img
-                  src="./Project Images/Control Led.png"
-                  alt="Control LED's"
-                  class="project-img"
-                />
+
+            <!-- Card 5 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Retail FreshMart.png"
+                      alt="Retail FreshMart"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Retail FreshMart</h3>
+                    <a
+                      href="https://madhan-03.github.io/retail-freshmart/"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >🛒 Try Demo <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Retail FreshMart</h3>
+                  <p>
+                     • Web-based retail management system for sales tracking,
+                    inventory monitoring, and performance analytics.
+                  </p>
+                  <a
+                    href="https://madhan-03.github.io/retail-freshmart/"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >🛒 Try Demo <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
               </div>
-              <div class="project-body">
-                <h3>Control LED's</h3>
-                <p>
-                  • Arduino-based LED control project with programmed digital
-                  pins for RGB lighting.
-                </p>
-                <a
-                  href="https://github.com/Madhan-03/control-leds"
-                  class="project-btn"
-                  >⚡ Simulate Now <i class="fas fa-arrow-right"></i
-                ></a>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Digital Card.png"
+                      alt="Digital Card"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Digital Card</h3>
+                    <a
+                      href="https://madhan-03.github.io/digital-card/"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >💳 View Card <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Digital Card</h3>
+                  <p>
+                     • A modern digital visiting card with a sleek responsive
+                    design, built to share contact details and profile
+                    information instantly.
+                  </p>
+                  <a
+                    href="https://madhan-03.github.io/digital-card/"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >💳 View Card <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Mirchi Blogs.png"
+                      alt="Blog Site"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Blog Site with Comment Section</h3>
+                    <a
+                      href="https://madhan-03.github.io/blog-site/"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >📝 Read Blog <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Blog Site with Comment Section</h3>
+                  <p>
+                     • Blogging platform allowing users to create, publish, and
+                    manage posts with interactive comment section.
+                  </p>
+                  <a
+                    href="https://madhan-03.github.io/blog-site/"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >📝 Read Blog <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="project-img-wrapper">
+                    <img
+                      src="./Project Images/Control Led.png"
+                      alt="Control LED's"
+                      class="project-img"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Control LED's</h3>
+                    <a
+                      href="https://github.com/Madhan-03/control-leds"
+                      class="project-btn"
+                      target="_blank"
+                      rel="noopener"
+                      >⚡ Simulate Now <i class="fas fa-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>Control LED's</h3>
+                  <p>
+                     • Arduino-based LED control project with programmed digital
+                    pins for RGB lighting.
+                  </p>
+                  <a
+                    href="https://github.com/Madhan-03/control-leds"
+                    class="project-btn"
+                    target="_blank"
+                    rel="noopener"
+                    >⚡ Simulate Now <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
               </div>
             </div>
           </div>
@@ -621,7 +771,8 @@
                 <div class="achieve-item shimmer-card animate-right delay-1">
                   <div class="num">01</div>
                   <div class="desc">
-                    Participated in
+                    Received <strong>Certificate for Excellence</strong> for
+                    participating in
                     <strong>Quade Innoventure 2026 Hackathon</strong> conducted
                     by
                     <strong>Quade Engineering Services Pvt. Ltd.</strong> (2026)
@@ -697,6 +848,14 @@
                   ><i class="fab fa-linkedin-in"></i
                 ></a>
                 <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumar8874@gmail.com"
+                  target="_blank"
+                  rel="noopener"
+                  class="social-icon gmail"
+                  title="Send Email via Gmail"
+                  ><i class="fas fa-envelope"></i
+                ></a>
+                <a
                   href="https://t.me/madhxzz"
                   target="_blank"
                   class="social-icon telegram"
@@ -756,9 +915,8 @@
     <footer>
       <div class="container">
         <p>
-          Keep learning • Keep building • Keep improving <br />
-          © 2026 Developed and Maintained by <b>Madhan Kumar</b> | All Rights
-          Reserved
+          Keep learning • Keep building • Keep improving <br />© 2026 Developed
+          and Maintained by <b>Madhan Kumar</b> | All Rights Reserved
         </p>
       </div>
     </footer>
@@ -788,6 +946,7 @@
     </nav>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
