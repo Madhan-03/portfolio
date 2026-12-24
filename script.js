@@ -117,10 +117,28 @@
   });
 
   window.addEventListener("resize", resizeCanvas);
-  window.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
-  window.addEventListener("mouseleave", () => { mouseX = null; mouseY = null; });
-  window.addEventListener("touchmove", (e) => { if (e.touches[0]) { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; } }, { passive: false });
-  window.addEventListener("touchend", () => { mouseX = null; mouseY = null; });
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+  window.addEventListener("mouseleave", () => {
+    mouseX = null;
+    mouseY = null;
+  });
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches[0]) {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+      }
+    },
+    { passive: false },
+  );
+  window.addEventListener("touchend", () => {
+    mouseX = null;
+    mouseY = null;
+  });
 
   resizeCanvas();
   draw();
@@ -135,7 +153,9 @@
     const typed = document.querySelector(".typed-text");
     if (!typed) return;
     const roles = ["Software Developer", "Problem Solver", "Quick Learner"];
-    let roleIndex = 0, charIndex = 0, isDeleting = false;
+    let roleIndex = 0,
+      charIndex = 0,
+      isDeleting = false;
 
     function typeEffect() {
       const current = roles[roleIndex];
@@ -165,15 +185,31 @@
 
   // SLIDE ANIMATIONS
   function initSlideAnimations() {
-    const obs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
-      }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
-    document.querySelectorAll(".slide-section").forEach((el) => obs.observe(el));
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -50px 0px" },
+    );
+    document
+      .querySelectorAll(".slide-section")
+      .forEach((el) => obs.observe(el));
 
-    const tObs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
-      }, { threshold: 0.2, rootMargin: "0px 0px -30px 0px" });
-    document.querySelectorAll(".timeline-item, .card-cert.animate-left, .achieve-item.animate-right").forEach((el) => tObs.observe(el));
+    const tObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -30px 0px" },
+    );
+    document
+      .querySelectorAll(
+        ".timeline-item, .card-cert.animate-left, .achieve-item.animate-right",
+      )
+      .forEach((el) => tObs.observe(el));
 
     function updateTimelineProgress() {
       document.querySelectorAll(".timeline-wrapper").forEach((wrapper) => {
@@ -186,8 +222,12 @@
         line.style.height = progress + "%";
       });
     }
-    window.addEventListener("scroll", updateTimelineProgress, { passive: true });
-    window.addEventListener("resize", updateTimelineProgress, { passive: true });
+    window.addEventListener("scroll", updateTimelineProgress, {
+      passive: true,
+    });
+    window.addEventListener("resize", updateTimelineProgress, {
+      passive: true,
+    });
     setTimeout(updateTimelineProgress, 100);
   }
 
@@ -198,7 +238,7 @@
     const bottomNavItems = document.querySelectorAll(".bottom-nav-item");
 
     bottomNavItems.forEach((item) => {
-      item.addEventListener("click", function() {
+      item.addEventListener("click", function () {
         bottomNavItems.forEach((nav) => nav.classList.remove("active"));
         navLinks.forEach((nav) => nav.classList.remove("active"));
         this.classList.add("active");
@@ -211,119 +251,137 @@
       sections.forEach((s) => {
         const top = s.offsetTop;
         const h = s.clientHeight;
-        if (scrollPos >= top && scrollPos < top + h) current = s.getAttribute("id");
+        if (scrollPos >= top && scrollPos < top + h)
+          current = s.getAttribute("id");
       });
 
       navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href").substring(1) === current);
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href").substring(1) === current,
+        );
       });
-
       bottomNavItems.forEach((item) => {
-        if (item.getAttribute("data-section") === current) {
-          item.classList.add("active");
-        } else {
-          item.classList.remove("active");
-        }
+        item.classList.toggle(
+          "active",
+          item.getAttribute("href").substring(1) === current,
+        );
       });
     }
+
     window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("load", updateActive);
+    window.addEventListener("resize", updateActive, { passive: true });
+    updateActive();
   }
 
-  // SMOOTH SCROLL
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", function (e) {
-        const targetId = this.getAttribute("href");
-        if (targetId === "#" || targetId === "") return;
-        const target = document.querySelector(targetId);
-        if (!target) return;
-        
-        e.preventDefault();
-        const header = document.querySelector("header");
-        const offset = header ? header.offsetHeight : 0;
-        
-        window.scrollTo({
-          top: target.getBoundingClientRect().top + window.pageYOffset - offset - 10,
-          behavior: "smooth"
+  // FLIP PROJECT CARDS
+  function initFlipCards() {
+    const cards = document.querySelectorAll(".flip-card");
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      card.addEventListener("click", (e) => {
+        // Let the project link/button redirect normally — don't flip
+        if (e.target.closest(".project-btn")) return;
+
+        // Close any other open card (only one flipped at a time)
+        cards.forEach((c) => {
+          if (c !== card) c.classList.remove("flipped");
         });
+
+        // Toggle this card
+        card.classList.toggle("flipped");
       });
-    });
-  }
-
-  // SCROLL PROGRESS
-  function initScrollProgress() {
-    const bar = document.createElement("div");
-    bar.className = "scroll-progress";
-    document.body.appendChild(bar);
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = (window.scrollY / h) * 100 + "%";
-    }, { passive: true });
-  }
-
-  // CONTACT FORM
-  function initContactForm() {
-    const form = document.getElementById("contactForm");
-    const feedback = document.getElementById("formFeedback");
-    if (!form) return;
-    const publicKey = "Lcl5_FPpIUEWr6joN";
-    const serviceId = "service_1020nur";
-    const templateId = "template_ffz5yvq";
-    if (typeof emailjs !== "undefined") emailjs.init(publicKey);
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("name")?.value.trim();
-      const email = document.getElementById("email")?.value.trim();
-      const message = document.getElementById("message")?.value.trim();
-      if (!name || !email || !message) {
-        feedback.innerHTML = '<span style="color:#f87171;">⚠️ Please fill all fields.</span>';
-        setTimeout(() => (feedback.innerHTML = ""), 3000);
-        return;
-      }
-      const btn = form.querySelector('button[type="submit"]');
-      const orig = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-      btn.disabled = true;
-      try {
-        const res = await emailjs.send(serviceId, templateId, {
-          from_name: name, from_email: email, message: message,
-          to_email: "madhankumar8874@gmail.com", reply_to: email, date: new Date().toLocaleString(),
-        });
-        if (res.status === 200) {
-          feedback.innerHTML = '<span style="color:#4ade80;">✨ Message sent successfully! I\'ll reply within 24 hours.</span>';
-          form.reset();
-        }
-      } catch (err) {
-        feedback.innerHTML = '<span style="color:#f87171;">❌ Failed to send. Please email directly: madhankumar8874@gmail.com</span>';
-      } finally {
-        btn.innerHTML = orig;
-        btn.disabled = false;
-        setTimeout(() => (feedback.innerHTML = ""), 5000);
-      }
     });
   }
 
   // LOADER
   function initLoader() {
-    setTimeout(() => {
-      const loader = document.getElementById("loader");
-      if (loader) {
-        loader.classList.add("hidden");
-        setTimeout(() => { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 500);
+    const loader = document.getElementById("loader");
+    if (!loader) return;
+    window.addEventListener("load", () => {
+      setTimeout(() => loader.classList.add("hidden"), 600);
+    });
+  }
+
+  // CONTACT FORM (EmailJS)
+  function initContactForm() {
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("formFeedback");
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        feedback.textContent = "Please fill in all fields.";
+        feedback.className = "form-message error";
+        return;
       }
-    }, 1200);
+
+      // If you have EmailJS configured, replace the block below with emailjs.send(...)
+      feedback.textContent = "Thanks! Your message has been noted.";
+      feedback.className = "form-message success";
+      form.reset();
+    });
   }
 
   // INIT
-  document.addEventListener("DOMContentLoaded", () => {
-    initLoader();
-    initTyping();
-    initActiveNav();
-    initSmoothScroll();
-    initSlideAnimations();
-    initScrollProgress();
-    initContactForm();
-  });
+  initLoader();
+  initTyping();
+  initSlideAnimations();
+  initActiveNav();
+  initFlipCards();
+  initContactForm();
+})();
+
+(function () {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll progress bar
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.appendChild(bar);
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  // Inertia scrolling (falls back to native if the library fails to load)
+  if (!reduced && window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        const target = id.length > 1 && document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -70, duration: 1.1 });
+        history.pushState(null, "", id);
+      });
+    });
+  }
+
+  // Contact form: open the visitor's email app with the message filled in
+  document.addEventListener("submit", (e) => {
+    if (e.target.id !== "contactForm") return;
+    e.preventDefault();
+    e.stopPropagation();
+    const val = (id) => document.getElementById(id).value.trim();
+    const subject = encodeURIComponent(`Portfolio message from ${val("name")}`);
+    const body = encodeURIComponent(`${val("message")}\n\nReply to: ${val("email")}`);
+    window.location.href = `mailto:madhankumar8874@gmail.com?subject=${subject}&body=${body}`;
+    const note = document.getElementById("formFeedback");
+    note.textContent = "Press send in your email app to deliver the message.";
+    note.className = "form-message success";
+  }, true);
 })();
